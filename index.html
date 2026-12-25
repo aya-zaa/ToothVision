@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ToothVision — Explore human teeth in 3D</title>
+    <meta name="description" content="Explore the human permanent dentition in interactive 3D." />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="intro-page">
+    <div class="bg" aria-hidden="true"></div>
+    <main class="intro" id="intro" role="button" tabindex="0" aria-label="Enter ToothVision">
+      <p class="intro-eyebrow">Interactive dental anatomy</p>
+      <h1 class="title">Tooth<span>Vision</span></h1>
+      <p class="title2">Explore human teeth in 3D</p>
+      <p class="intro-hint">Click anywhere to enter</p>
+    </main>
+    <script>
+      const INTRO_TEXT = {
+        en: ["Interactive dental anatomy", "Explore human teeth in 3D", "Click anywhere to enter"],
+        fr: ["Anatomie dentaire interactive", "Explorez les dents humaines en 3D", "Cliquez n'importe où pour entrer"],
+        ar: ["تشريح الأسنان التفاعلي", "استكشف أسنان الإنسان ثلاثية الأبعاد", "انقر في أي مكان للدخول"],
+      };
+      const introLang = localStorage.getItem("toothvision-lang") || "en";
+      const introText = INTRO_TEXT[introLang] || INTRO_TEXT.en;
+      document.documentElement.lang = introLang;
+      document.documentElement.dir = introLang === "ar" ? "rtl" : "ltr";
+      document.querySelector(".intro-eyebrow").textContent = introText[0];
+      document.querySelector(".title2").textContent = introText[1];
+      document.querySelector(".intro-hint").textContent = introText[2];
+      const intro = document.getElementById("intro");
+      let leaving = false;
+      function enter() {
+        if (leaving) return;
+        leaving = true;
+        intro.classList.add("fade-out");
+        setTimeout(() => { window.location.href = "main.html"; }, 650);
+      }
+      intro.addEventListener("click", enter);
+      intro.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); enter(); }
+      });
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      setTimeout(enter, reduced ? 900 : 3200);
+    </script>
+  </body>
+</html>
