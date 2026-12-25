@@ -2,6 +2,8 @@
 
 # 🦷 ToothVision
 
+**🌐 Live site: [toothvision.pages.dev](https://toothvision.pages.dev)**
+
 **Explore the human permanent dentition in interactive 3D — in English, Français and العربية.**
 
 Hover a tooth and it glows with its name. Click it to open its detailed 3D model,
